@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI Motor Assistant: trained on Data Bank data, the assistant explains and compares motors and recommends the right type for your joint; you can teach it your own PDF documents." />
+  <title>MOTORVERSE — Humanoid Robot Motors Intelligence</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300d4ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2305070a'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/research.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="research-nav">
+    <div class="nav-brand">
+      <div class="logo-mark">M</div>
+      <span class="logo-text">MOTORVERSE</span>
+      <span class="nav-subtitle">Humanoid Robot Motors Intelligence</span>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn icon-btn" id="researchBackBtn" title="Go Back" aria-label="Go back">
+        <span>←</span>
+      </button>
+      <button class="nav-btn icon-btn" id="researchHomeBtn" title="Home" aria-label="Go to home page">
+        <span>⌂</span>
+      </button>
+      <a href="selection.html" class="nav-btn" style="width:auto; padding:0 14px; font-size:13px; font-weight:600; gap:6px; background:var(--bg-card); border:1px solid var(--border);" title="Joint-Based Motor Selection">🦿 <span class="nav-label">Selection</span></a>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb-container">
+    <ol class="breadcrumb">
+      <li><span class="crumb-link" onclick="appNavigateHome()">Home</span></li>
+      <li><span class="crumb-current">Humanoid Robot Motors Intelligence</span></li>
+    </ol>
+  </nav>
+
+  <main class="research-main">
+    <!-- Toolbar: AI assistant / comparison tabs + quick question -->
+    <div class="research-toolbar">
+      <div class="research-tabs" id="researchTabs" role="tablist" aria-label="Tools">
+        <button type="button" class="research-tab active" data-section="assistantSection" role="tab">🤖 AI Assistant</button>
+        <button type="button" class="research-tab" data-section="comparisonSection" role="tab">⚖️ Compare Motors</button>
+      </div>
+      <form class="research-quick-search" id="researchQuickForm" role="search">
+        <input type="search" id="researchQuickInput" placeholder="Ask the AI: what is a harmonic drive, which motor for a knee?" aria-label="Ask the AI assistant" autocomplete="off" />
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+    </div>
+
+    <!-- Category Grid -->
+    <section id="categorySection" class="category-section hidden">
+      <div class="section-header">
+        <h2>Motor &amp; Actuator Categories</h2>
+        <p>Explore categories from a persistent knowledge base built from 14 scientific articles.</p>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <!-- Research Assistant -->
+    <section id="assistantSection" class="assistant-section">
+      <div class="section-header">
+        <h2>AI Motor Assistant</h2>
+        <p>An assistant trained on Data Bank data: it explains motors in plain language, compares them, and recommends the right type for your joint. Numerical values come from the knowledge base; missing information is never invented.</p>
+      </div>
+      <div class="search-card">
+        <div class="search-wrapper">
+          <span class="search-icon">🤖</span>
+          <input type="text" id="researchQuery" placeholder="Example: What is a Harmonic Drive? Which motor for a knee joint?" />
+          <button class="search-btn" id="researchSearchBtn">Ask</button>
+        </div>
+        <div class="search-hints">
+          <strong>Example questions:</strong>
+          <ul>
+            <li>What is a Harmonic Drive and how does it work?</li>
+            <li>What is the difference between a Harmonic Drive and a Quasi-Direct Drive?</li>
+            <li>Which motors are suitable for a knee joint?</li>
+            <li>What are the advantages of a Frameless BLDC?</li>
+            <li>Which motor should I choose for high torque?</li>
+          </ul>
+        </div>
+        <div id="researchResults" class="results-container"></div>
+      </div>
+
+      <!-- User article upload (priority source) -->
+      <div class="search-card upload-card" id="userUploadCard">
+        <h3>🤖 Teach Your Own Document to the AI <span class="priority-badge">Priority Source</span></h3>
+        <p class="upload-desc">
+          Your PDF document is indexed page by page in your browser; your data is shown at the top of search results as a <strong>priority source</strong>.
+          The file is not sent to a server; the text is stored only on this device (in browser storage).
+        </p>
+        <label class="upload-btn" for="userPdfInput">Choose PDF (multiple allowed)</label>
+        <input type="file" id="userPdfInput" accept="application/pdf,.pdf" multiple hidden />
+        <div id="userUploadStatus" class="upload-status" role="status" aria-live="polite"></div>
+        <ul id="userArticleList" class="user-article-list"></ul>
+      </div>
+    </section>
+
+    <!-- Technical Comparison -->
+    <section id="comparisonSection" class="comparison-section hidden">
+      <div class="section-header">
+        <h2>Compare Motors</h2>
+        <p>Compare multiple motor or actuator types. Missing parameters are clearly shown.</p>
+      </div>
+      <div class="comparison-card">
+        <div class="select-wrapper">
+          <label>Select the types to compare:</label>
+          <div class="multi-select" id="comparisonMultiSelect"></div>
+          <button class="compare-btn" id="compareBtn">Compare</button>
+        </div>
+        <div id="comparisonTable" class="comparison-table-container"></div>
+      </div>
+    </section>
+
+    <!-- Research Report -->
+    <section id="reportSection" class="report-section hidden">
+      <div class="section-header">
+        <h2>Research Report</h2>
+        <p>Create a cited, technical and academic report. PDF, DOCX and Excel export are supported.</p>
+      </div>
+      <div class="report-card">
+        <div class="report-options">
+          <label>Report title:</label>
+          <input type="text" id="reportTitle" value="Humanoid Robot Motors Research Report" />
+          <div class="export-btns">
+            <button class="export-btn export-pdf" id="exportPdf">Download as PDF</button>
+            <button class="export-btn export-excel" id="exportExcel">Download as Excel</button>
+            <button class="export-btn export-docx" id="exportDocx">Download as DOCX (HTML)</button>
+            <button class="export-btn export-print" id="exportPrint">Print / save as PDF</button>
+          </div>
+        </div>
+        <div id="reportContent" class="report-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/content.js"></script>
+  <script src="js/images.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="js/research.js"></script>
+</body>
+</html>

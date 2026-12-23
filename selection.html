@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Joint-based motor selection: humanoid joint motor suitability assessment based on your parameters using Data Bank data." />
+  <title>MOTORVERSE — Humanoid Joint Motor Selection</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300d4ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2305070a'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/selection.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="sel-nav">
+    <div class="nav-brand">
+      <div class="logo-mark">M</div>
+      <span class="logo-text">MOTORVERSE</span>
+      <span class="nav-subtitle">Humanoid Joint Motor Selection</span>
+    </div>
+    <form class="nav-search-form" action="research.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Ask the AI…" aria-label="Ask the AI assistant" autocomplete="off" />
+      <button type="submit" title="Search">Search</button>
+    </form>
+    <div class="nav-actions">
+      <button class="nav-btn icon-btn" id="selBackBtn" title="Go Back" aria-label="Go back">
+        <span>←</span>
+      </button>
+      <button class="nav-btn icon-btn" id="selHomeBtn" title="Home" aria-label="Go to home page">
+        <span>⌂</span>
+      </button>
+      <a href="research.html" class="nav-btn" style="background:var(--accent-primary); color:#000; border-radius:8px; padding:8px 16px; font-size:13px; font-weight:600; margin-left:8px; border:1px solid var(--accent-primary);" title="AI Motor Assistant">
+        🤖 <span class="nav-label">AI Assistant</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb-container">
+    <ol class="breadcrumb">
+      <li><span class="crumb-link" onclick="appNavigateHome()">Home</span></li>
+      <li><span class="crumb-current">Joint-Based Motor Selection</span></li>
+    </ol>
+  </nav>
+
+  <main class="sel-main">
+    <!-- Joint Group Selection -->
+    <section id="jointGroupSection" class="joint-section">
+      <div class="section-header">
+        <h2>Select a Robot Joint</h2>
+        <p>A separate motor and actuator assessment can be performed for each joint.</p>
+      </div>
+      <div class="joint-grid" id="jointGrid"></div>
+    </section>
+
+    <!-- Parameter Input Form -->
+    <section id="parameterSection" class="parameter-section hidden">
+      <div class="section-header">
+        <h2 id="paramTitle">Joint Parameters</h2>
+        <p id="paramDesc">Enter the values required for motor evaluation.</p>
+      </div>
+      <form id="paramForm" class="param-form">
+        <div class="param-grid">
+          <div class="param-field">
+            <label>Total robot mass (kg)</label>
+            <input type="number" id="inputRobotMass" step="0.1" min="0" required placeholder="e.g., 50" />
+          </div>
+          <div class="param-field">
+            <label>Joint mass (kg)</label>
+            <input type="number" id="inputJointMass" step="0.01" min="0" required placeholder="e.g., 2.5" />
+          </div>
+          <div class="param-field">
+            <label>Segment mass (kg)</label>
+            <input type="number" id="inputSegmentMass" step="0.01" min="0" required placeholder="e.g., 5.0" />
+          </div>
+          <div class="param-field">
+            <label>Mass distribution (%)</label>
+            <input type="number" id="inputMassDistribution" step="0.1" min="0" max="100" required placeholder="e.g., 15" />
+          </div>
+          <div class="param-field">
+            <label>Joint range of motion (degrees)</label>
+            <input type="number" id="inputRange" step="1" min="0" required placeholder="e.g., 120" />
+          </div>
+          <div class="param-field">
+            <label>Target angular velocity (rad/s)</label>
+            <input type="number" id="inputAngularVel" step="0.1" min="0" required placeholder="e.g., 3.0" />
+          </div>
+          <div class="param-field">
+            <label>Target angular acceleration (rad/s²)</label>
+            <input type="number" id="inputAngularAcc" step="0.1" min="0" required placeholder="e.g., 10.0" />
+          </div>
+          <div class="param-field">
+            <label>Required continuous torque (N·m)</label>
+            <input type="number" id="inputContTorque" step="0.1" min="0" required placeholder="e.g., 25.0" />
+          </div>
+          <div class="param-field">
+            <label>Required peak torque (N·m)</label>
+            <input type="number" id="inputMaxTorque" step="0.1" min="0" required placeholder="e.g., 50.0" />
+          </div>
+          <div class="param-field">
+            <label>Operating time (minutes)</label>
+            <input type="number" id="inputOpTime" step="1" min="1" required placeholder="e.g., 60" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="paramBackBtn">← Back</button>
+          <button type="submit" class="btn-primary">Evaluate Motors</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Motor Evaluation Results -->
+    <section id="resultSection" class="result-section hidden">
+      <div class="section-header">
+        <h2 id="resultTitle">Motor Evaluation Results</h2>
+        <p id="resultDesc">Comparative suitability analysis using Data Bank data.</p>
+      </div>
+
+      <div class="results-intro">
+        <div class="info-badge info-calc">📊 Calculated by the application</div>
+        <div class="info-badge info-lit">🗄️ Data Bank data</div>
+        <div class="info-badge info-missing">⚠️ Data not available in existing sources</div>
+      </div>
+
+      <div class="motor-grid" id="motorGrid"></div>
+      <div class="form-actions" style="margin-top:24px;">
+        <button type="button" class="btn-secondary" id="resultBackBtn">← Back to Parameters</button>
+        <button type="button" class="btn-primary" id="resultNewBtn">New Evaluation</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/images.js"></script>
+  <script src="js/selection.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MOTORVERSE — explore motor types by subcategory; each motor's detail page features a 3D model, plain-language explanations, and Data Bank technical data." />
+  <title>MOTORVERSE — Visual Motor Discovery Platform</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300d4ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2305070a'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- App Shell -->
+  <div id="app">
+    <!-- Top Navigation -->
+    <header class="top-nav">
+      <div class="nav-brand">
+        <div class="logo-mark">M</div>
+        <span class="logo-text">MOTORVERSE</span>
+      </div>
+      <div class="nav-search">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="globalSearch" placeholder="Search for a motor, component, or technical term…" />
+          <button class="search-btn" id="searchBtn">Search</button>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-btn icon-btn" id="backBtn" title="Go Back" aria-label="Go back">
+          <span>←</span>
+        </button>
+        <button class="nav-btn icon-btn" id="homeBtn" title="Home" aria-label="Go to home page">
+          <span>⌂</span>
+        </button>
+        <a href="research.html" class="nav-btn" style="background:var(--accent-primary); color:#000; border-radius:8px; padding:8px 16px; font-size:13px; font-weight:600; margin-left:8px; border:1px solid var(--accent-primary);" title="AI Motor Assistant">
+          🤖 <span class="nav-label">AI Assistant</span>
+        </a>
+        <a href="selection.html" class="nav-btn" style="background:var(--bg-card,#0f1420); color:var(--text-primary,#e8eef7); border-radius:8px; padding:8px 16px; font-size:13px; font-weight:600; margin-left:8px; border:1px solid var(--border,#1f2a3a);" title="Joint-Based Motor Selection">
+          🦿 <span class="nav-label">Selection</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-container" id="breadcrumbContainer">
+      <ol class="breadcrumb" id="breadcrumb">
+        <li><span class="crumb-home" data-route="home">Home</span></li>
+      </ol>
+      <button type="button" class="related-toggle" id="relatedToggleBtn" aria-expanded="false" title="Open/close related content links">
+        🔗 Related Content
+      </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <!-- Pages are injected here by JS router -->
+    </main>
+
+    <!-- Related Categories Panel (right side on desktop) -->
+    <aside class="related-panel" id="relatedPanel">
+      <div class="related-header">
+        <h3>Related Discoveries</h3>
+        <button class="related-close" id="relatedClose" aria-label="Close">✕</button>
+      </div>
+      <div class="related-grid" id="relatedGrid"></div>
+    </aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/images.js"></script>
+  <script src="js/motor3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
