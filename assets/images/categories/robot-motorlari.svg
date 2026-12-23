@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="62%">
+      <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#00d4ff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#05080e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a4757"/>
+      <stop offset="45%" stop-color="#1b2430"/>
+      <stop offset="100%" stop-color="#0e141c"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e39a5f"/>
+      <stop offset="50%" stop-color="#b3652f"/>
+      <stop offset="100%" stop-color="#7a3d17"/>
+    </linearGradient>
+    <linearGradient id="magnetN" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="magnetS" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#16202e" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="#05080e"/>
+  <rect width="1200" height="900" fill="url(#grid)" opacity="0.7"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <g font-family="'Inter','Segoe UI',Arial,sans-serif">
+    <text x="56" y="72" fill="#00d4ff" font-size="20" letter-spacing="5" opacity="0.85">MOTORVERSE · TECHNICAL SCHEMATIC</text>
+    <text x="56" y="124" fill="#e6f1ff" font-size="42" font-weight="700">Robot Motors</text>
+    <text x="56" y="160" fill="#7c93ad" font-size="19">Independent main category — joint actuator chain</text>
+  </g>
+
+  <g stroke-linecap="round">
+    <line x1="360" y1="300" x2="470" y2="380" stroke="#00d4ff" stroke-width="26" opacity="0.9"/>
+    <line x1="470" y1="380" x2="560" y2="330" stroke="#00d4ff" stroke-width="26" opacity="0.75"/>
+    <line x1="470" y1="380" x2="520" y2="520" stroke="#00d4ff" stroke-width="26" opacity="0.85"/>
+    <line x1="520" y1="520" x2="600" y2="690" stroke="#00d4ff" stroke-width="26" opacity="0.7"/>
+    <line x1="600" y1="690" x2="700" y2="720" stroke="#00d4ff" stroke-width="26" opacity="0.55"/>
+    <circle cx="360" cy="300" r="34" fill="#0b111a" stroke="#00d4ff" stroke-width="4"/>
+    <circle cx="470" cy="380" r="42" fill="#0b111a" stroke="#00d4ff" stroke-width="5"/>
+    <circle cx="520" cy="520" r="46" fill="#0b111a" stroke="#00d4ff" stroke-width="5"/>
+    <circle cx="600" cy="690" r="34" fill="#0b111a" stroke="#00d4ff" stroke-width="4"/>
+    <circle cx="470" cy="380" r="20" fill="#00d4ff" opacity="0.5"/>
+    <circle cx="520" cy="520" r="22" fill="#00d4ff" opacity="0.5"/>
+    <circle cx="600" cy="690" r="16" fill="#00d4ff" opacity="0.5"/>
+    <path d="M470 380 m-60 0 a60 60 0 0 1 60 -60" fill="none" stroke="#00d4ff" stroke-width="2" stroke-dasharray="5 6" opacity="0.6"/>
+  </g>
+
+  <g>
+    <line x1="470.0" y1="380.0" x2="748.0" y2="300.0" stroke="#00d4ff" stroke-width="1.6" opacity="0.55"/>
+    <circle cx="470.0" cy="380.0" r="5" fill="#00d4ff"/>
+    <circle cx="470.0" cy="380.0" r="12" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.4"/>
+    <text x="760.0" y="306.0" fill="#d7e6f5" font-size="21" text-anchor="start">Shoulder / hip actuator</text>
+  </g>
+
+  <g>
+    <line x1="520.0" y1="520.0" x2="788.0" y2="470.0" stroke="#00d4ff" stroke-width="1.6" opacity="0.55"/>
+    <circle cx="520.0" cy="520.0" r="5" fill="#00d4ff"/>
+    <circle cx="520.0" cy="520.0" r="12" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.4"/>
+    <text x="800.0" y="476.0" fill="#d7e6f5" font-size="21" text-anchor="start">Knee actuator</text>
+  </g>
+
+  <g>
+    <line x1="600.0" y1="690.0" x2="808.0" y2="660.0" stroke="#00d4ff" stroke-width="1.6" opacity="0.55"/>
+    <circle cx="600.0" cy="690.0" r="5" fill="#00d4ff"/>
+    <circle cx="600.0" cy="690.0" r="12" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.4"/>
+    <text x="820.0" y="666.0" fill="#d7e6f5" font-size="21" text-anchor="start">Ankle actuator</text>
+  </g>
+
+  <g>
+    <line x1="360.0" y1="300.0" x2="342.0" y2="230.0" stroke="#00d4ff" stroke-width="1.6" opacity="0.55"/>
+    <circle cx="360.0" cy="300.0" r="5" fill="#00d4ff"/>
+    <circle cx="360.0" cy="300.0" r="12" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.4"/>
+    <text x="330.0" y="236.0" fill="#d7e6f5" font-size="21" text-anchor="end">Torso connection</text>
+  </g>
+<text x="760" y="760" fill="#7c93ad" font-size="20" font-family="Arial">Motor + gearbox + encoder + torque sensor</text>
+  <g font-family="'Inter','Segoe UI',Arial,sans-serif">
+    <line x1="56" y1="842" x2="1144" y2="842" stroke="#1b2735"/>
+    <text x="56" y="872" fill="#5c7288" font-size="17">Representative schematic · not to scale · not real CAD data</text>
+    <text x="1144" y="872" fill="#5c7288" font-size="17" text-anchor="end">MOTORVERSE</text>
+  </g>
+</svg>

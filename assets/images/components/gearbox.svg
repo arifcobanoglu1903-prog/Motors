@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="62%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#8b5cf6" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#05080e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a4757"/>
+      <stop offset="45%" stop-color="#1b2430"/>
+      <stop offset="100%" stop-color="#0e141c"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e39a5f"/>
+      <stop offset="50%" stop-color="#b3652f"/>
+      <stop offset="100%" stop-color="#7a3d17"/>
+    </linearGradient>
+    <linearGradient id="magnetN" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="magnetS" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#16202e" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="#05080e"/>
+  <rect width="1200" height="900" fill="url(#grid)" opacity="0.7"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <g font-family="'Inter','Segoe UI',Arial,sans-serif">
+    <text x="56" y="72" fill="#8b5cf6" font-size="20" letter-spacing="5" opacity="0.85">MOTORVERSE · TECHNICAL SCHEMATIC</text>
+    <text x="56" y="124" fill="#e6f1ff" font-size="42" font-weight="700">Gearbox</text>
+    <text x="56" y="160" fill="#7c93ad" font-size="19">Gearbox — speed / torque conversion</text>
+  </g>
+<polygon points="577.6,489.4 609.9,493.0 609.9,507.0 577.6,510.6 576.1,524.7 576.1,524.7 606.7,535.4 603.5,549.1 571.3,545.4 566.6,558.8 566.6,558.8 594.1,576.0 588.0,588.7 557.4,578.0 549.9,590.0 549.9,590.0 572.8,612.9 564.1,623.9 536.6,606.6 526.6,616.6 526.6,616.6 543.9,644.1 532.9,652.8 510.0,629.9 498.0,637.4 498.0,637.4 508.7,668.0 496.0,674.1 478.8,646.6 465.4,651.3 465.4,651.3 469.1,683.5 455.4,686.7 444.7,656.1 430.6,657.6 430.6,657.6 427.0,689.9 413.0,689.9 409.4,657.6 395.3,656.1 395.3,656.1 384.6,686.7 370.9,683.5 374.6,651.3 361.2,646.6 361.2,646.6 344.0,674.1 331.3,668.0 342.0,637.4 330.0,629.9 330.0,629.9 307.1,652.8 296.1,644.1 313.4,616.6 303.4,606.6 303.4,606.6 275.9,623.9 267.2,612.9 290.1,590.0 282.6,578.0 282.6,578.0 252.0,588.7 245.9,576.0 273.4,558.8 268.7,545.4 268.7,545.4 236.5,549.1 233.3,535.4 263.9,524.7 262.4,510.6 262.4,510.6 230.1,507.0 230.1,493.0 262.4,489.4 263.9,475.3 263.9,475.3 233.3,464.6 236.5,450.9 268.7,454.6 273.4,441.2 273.4,441.2 245.9,424.0 252.0,411.3 282.6,422.0 290.1,410.0 290.1,410.0 267.2,387.1 275.9,376.1 303.4,393.4 313.4,383.4 313.4,383.4 296.1,355.9 307.1,347.2 330.0,370.1 342.0,362.6 342.0,362.6 331.3,332.0 344.0,325.9 361.2,353.4 374.6,348.7 374.6,348.7 370.9,316.5 384.6,313.3 395.3,343.9 409.4,342.4 409.4,342.4 413.0,310.1 427.0,310.1 430.6,342.4 444.7,343.9 444.7,343.9 455.4,313.3 469.1,316.5 465.4,348.7 478.8,353.4 478.8,353.4 496.0,325.9 508.7,332.0 498.0,362.6 510.0,370.1 510.0,370.1 532.9,347.2 543.9,355.9 526.6,383.4 536.6,393.4 536.6,393.4 564.1,376.1 572.8,387.1 549.9,410.0 557.4,422.0 557.4,422.0 588.0,411.3 594.1,424.0 566.6,441.2 571.3,454.6 571.3,454.6 603.5,450.9 606.7,464.6 576.1,475.3 577.6,489.4" fill="#2a3a4c" stroke="#0b111a" stroke-width="1.6"/><circle cx="420" cy="500" r="50" fill="#0e141c" stroke="#8b5cf6" stroke-width="2"/><circle cx="420" cy="500" r="21.0" fill="#8b5cf6" opacity="0.8"/><polygon points="847.4,489.7 869.8,492.9 869.8,507.1 847.4,510.3 844.7,523.9 844.7,523.9 864.1,535.4 858.7,548.6 836.8,543.0 829.1,554.5 829.1,554.5 842.7,572.6 832.6,582.7 814.5,569.1 803.0,576.8 803.0,576.8 808.6,598.7 795.4,604.1 783.9,584.7 770.3,587.4 770.3,587.4 767.1,609.8 752.9,609.8 749.7,587.4 736.1,584.7 736.1,584.7 724.6,604.1 711.4,598.7 717.0,576.8 705.5,569.1 705.5,569.1 687.4,582.7 677.3,572.6 690.9,554.5 683.2,543.0 683.2,543.0 661.3,548.6 655.9,535.4 675.3,523.9 672.6,510.3 672.6,510.3 650.2,507.1 650.2,492.9 672.6,489.7 675.3,476.1 675.3,476.1 655.9,464.6 661.3,451.4 683.2,457.0 690.9,445.5 690.9,445.5 677.3,427.4 687.4,417.3 705.5,430.9 717.0,423.2 717.0,423.2 711.4,401.3 724.6,395.9 736.1,415.3 749.7,412.6 749.7,412.6 752.9,390.2 767.1,390.2 770.3,412.6 783.9,415.3 783.9,415.3 795.4,395.9 808.6,401.3 803.0,423.2 814.5,430.9 814.5,430.9 832.6,417.3 842.7,427.4 829.1,445.5 836.8,457.0 836.8,457.0 858.7,451.4 864.1,464.6 844.7,476.1 847.4,489.7" fill="#3a2f5c" stroke="#0b111a" stroke-width="1.6"/><circle cx="760" cy="500" r="30" fill="#0e141c" stroke="#8b5cf6" stroke-width="2"/><circle cx="760" cy="500" r="12.6" fill="#8b5cf6" opacity="0.8"/><circle cx="420" cy="500" r="26" fill="#0b111a" stroke="#8b5cf6" stroke-width="2"/><circle cx="760" cy="500" r="18" fill="#0b111a" stroke="#8b5cf6" stroke-width="2"/><path d="M420 500 m-230 0 a230 230 0 0 1 60 -120" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="6 8" opacity="0.5"/>
+  <g>
+    <line x1="420.0" y1="500.0" x2="342.0" y2="300.0" stroke="#8b5cf6" stroke-width="1.6" opacity="0.55"/>
+    <circle cx="420.0" cy="500.0" r="5" fill="#8b5cf6"/>
+    <circle cx="420.0" cy="500.0" r="12" fill="none" stroke="#8b5cf6" stroke-width="1" opacity="0.4"/>
+    <text x="330.0" y="306.0" fill="#d7e6f5" font-size="21" text-anchor="end">Input (motor)</text>
+  </g>
+
+  <g>
+    <line x1="760.0" y1="500.0" x2="858.0" y2="380.0" stroke="#8b5cf6" stroke-width="1.6" opacity="0.55"/>
+    <circle cx="760.0" cy="500.0" r="5" fill="#8b5cf6"/>
+    <circle cx="760.0" cy="500.0" r="12" fill="none" stroke="#8b5cf6" stroke-width="1" opacity="0.4"/>
+    <text x="870.0" y="386.0" fill="#d7e6f5" font-size="21" text-anchor="start">Output (joint)</text>
+  </g>
+<text x="600" y="760" fill="#7c93ad" font-size="20" text-anchor="middle" font-family="Arial">ratio = input speed / output speed · torque inversely proportional</text>
+  <g font-family="'Inter','Segoe UI',Arial,sans-serif">
+    <line x1="56" y1="842" x2="1144" y2="842" stroke="#1b2735"/>
+    <text x="56" y="872" fill="#5c7288" font-size="17">Representative schematic · not to scale · not real CAD data</text>
+    <text x="1144" y="872" fill="#5c7288" font-size="17" text-anchor="end">MOTORVERSE</text>
+  </g>
+</svg>

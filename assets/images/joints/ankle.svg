@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="62%">
+      <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#00d4ff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#05080e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a4757"/>
+      <stop offset="45%" stop-color="#1b2430"/>
+      <stop offset="100%" stop-color="#0e141c"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e39a5f"/>
+      <stop offset="50%" stop-color="#b3652f"/>
+      <stop offset="100%" stop-color="#7a3d17"/>
+    </linearGradient>
+    <linearGradient id="magnetN" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="magnetS" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#16202e" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="#05080e"/>
+  <rect width="1200" height="900" fill="url(#grid)" opacity="0.7"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <g font-family="'Inter','Segoe UI',Arial,sans-serif">
+    <text x="56" y="72" fill="#00d4ff" font-size="20" letter-spacing="5" opacity="0.85">MOTORVERSE · TECHNICAL SCHEMATIC</text>
+    <text x="56" y="124" fill="#e6f1ff" font-size="42" font-weight="700">Ankle Joint</text>
+    <text x="56" y="160" fill="#7c93ad" font-size="19">Two-axis joint</text>
+  </g>
+<circle cx="600" cy="520" r="290" fill="#0a1018" stroke="#1d2a3a" stroke-width="1.5"/><line x1="580" y1="300" x2="580" y2="520" stroke="#2a3a4c" stroke-width="58" stroke-linecap="round"/><circle cx="600" cy="550" r="48" fill="#0b111a" stroke="#00d4ff" stroke-width="4"/><circle cx="600" cy="550" r="22" fill="#00d4ff" opacity="0.35"/><circle cx="600" cy="550" r="9" fill="#00d4ff"/><path d="M520 640 L760 640 L700 700 L520 700 Z" fill="#1b2735" stroke="#00d4ff" stroke-width="3"/><line x1="600" y1="550" x2="600" y2="640" stroke="#00d4ff" stroke-width="3" opacity="0.6"/>
+  <g>
+    <line x1="600.0" y1="550.0" x2="838.0" y2="460.0" stroke="#00d4ff" stroke-width="1.6" opacity="0.55"/>
+    <circle cx="600.0" cy="550.0" r="5" fill="#00d4ff"/>
+    <circle cx="600.0" cy="550.0" r="12" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.4"/>
+    <text x="850.0" y="466.0" fill="#d7e6f5" font-size="21" text-anchor="start">Ankle joint (2 DOF)</text>
+  </g>
+
+  <g>
+    <line x1="680.0" y1="670.0" x2="858.0" y2="730.0" stroke="#00d4ff" stroke-width="1.6" opacity="0.55"/>
+    <circle cx="680.0" cy="670.0" r="5" fill="#00d4ff"/>
+    <circle cx="680.0" cy="670.0" r="12" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.4"/>
+    <text x="870.0" y="736.0" fill="#d7e6f5" font-size="21" text-anchor="start">Foot sole</text>
+  </g>
+
+  <g stroke="#00d4ff" fill="#00d4ff" opacity="0.85">
+    <line x1="300" y1="300" x2="300" y2="720" stroke-width="1.2"/>
+    <line x1="292" y1="300" x2="308" y2="300" stroke-width="1.2"/>
+    <line x1="292" y1="720" x2="308" y2="720" stroke-width="1.2"/>
+    <text x="286" y="510.0" font-size="18" text-anchor="middle" fill="#00d4ff" stroke="none" transform="rotate(-90 286 510.0)" font-family="Arial">joint chain</text>
+  </g>
+
+  <g font-family="'Inter','Segoe UI',Arial,sans-serif">
+    <line x1="56" y1="842" x2="1144" y2="842" stroke="#1b2735"/>
+    <text x="56" y="872" fill="#5c7288" font-size="17">Representative schematic · not to scale · not real CAD data</text>
+    <text x="1144" y="872" fill="#5c7288" font-size="17" text-anchor="end">MOTORVERSE</text>
+  </g>
+</svg>
